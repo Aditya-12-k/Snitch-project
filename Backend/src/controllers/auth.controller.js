@@ -71,3 +71,19 @@ export const login = async (req,res)=>{
     }
     return sendTokenResponse(user,res,200,"User logged in successfully");
 }
+
+// return the signed-in user public proflie authenticatUser sets re.user
+export const getMe = (req,res)=>{
+    const user = req.user;
+    return res.status(200).json({
+        success:true,
+        message:"User fetched successfully",
+        user:{
+            id:user._id,
+            email:user.email,
+            contact:user.contact,
+            fullname:user.fullname,
+            role:user.role,
+        },
+    });
+};

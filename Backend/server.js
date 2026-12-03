@@ -9,6 +9,7 @@ import { errorHandler,notFound } from "./src/middleware/error.middleware.js";
 import connectDB from "./src/config/db.js";
 import cookieParser from "cookie-parser";
 import authRoutes from "./src/routes/auth.routes.js"
+import productRoutes from "./src/routes/product.routes.js";
 const app = express();
 
 const PORT = process.env.PORT || 3000;
@@ -19,6 +20,8 @@ app.use(healthRoutes)
 
 //register and login endpoints: /api/auth/register and /api/auth/login
 app.use("/api/auth",authRoutes);
+// Mount product endpoints before the fallback 404 handler.
+app.use("/api/products", productRoutes);
 app.use(notFound);
 app.use(errorHandler);
 await connectDB();
