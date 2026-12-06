@@ -1,8 +1,15 @@
 import {Router} from "express";
 import multer from "multer";
-import { createProduct } from "../controllers/product.controller.js";
+
 import { authenticateUser,authorizeSeller } from "../middleware/auth.middleware.js";
 import { createProductValidator } from "../validator/product.validator.js";
+import {
+  addProductVariant,
+  createProduct,
+  getAllProducts,
+  getProductDetails,
+  getSellerProducts,
+} from "../controllers/product.controller.js";
 const router = Router()
 
 // keep uploaded files in memory so imageKit can receive their buffers 
@@ -20,5 +27,20 @@ router.post(
     upload.array("images",7),
     createProductValidator,
     createProduct
+);
+// let anyone browse products without authentication
+router.get("/",getAllProducts);
+
+// let anyone view a single product without authentication 
+router.get("/detail/:id",getProductDetails);
+// only the signed in seller can view their own products
+router.get("/seller",authenticateUser,authorizeSeller,getSellerProducts);
+//sirf seller apne product mein variant add kar sakta hai
+router.post(
+    "/:productId/variants",
+    authenticateUser,
+    authorizeSeller,
+    upload.array("images",7),
+    addProductVariant
 );
 export default  router;

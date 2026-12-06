@@ -1,11 +1,18 @@
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 
-// https://vite.dev/config/
 export default defineConfig({
-  devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: 'serve',
+  // React aur Tailwind ko Vite ke saath chalao.
+  plugins: [react(), tailwindcss()],
+
+  server: {
+    proxy: {
+      // Frontend ki /api request backend port 3000 ko bhejo.
+      "/api": {
+        target: "http://localhost:3000",
+        changeOrigin: true,
+      },
+    },
   },
-  plugins: [react()],
-})
+});

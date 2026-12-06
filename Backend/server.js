@@ -10,6 +10,7 @@ import connectDB from "./src/config/db.js";
 import cookieParser from "cookie-parser";
 import authRoutes from "./src/routes/auth.routes.js"
 import productRoutes from "./src/routes/product.routes.js";
+import cartRoutes from "./src/routes/cart.routes.js";
 const app = express();
 
 const PORT = process.env.PORT || 3000;
@@ -22,6 +23,8 @@ app.use(healthRoutes)
 app.use("/api/auth",authRoutes);
 // Mount product endpoints before the fallback 404 handler.
 app.use("/api/products", productRoutes);
+// Cart ke routes 404 handler se pehle register karo.
+app.use("/api/cart", cartRoutes);
 app.use(notFound);
 app.use(errorHandler);
 await connectDB();
