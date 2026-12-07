@@ -6,6 +6,8 @@ import CreateProductPage from "./pages/CreateProductPage.jsx";
 import RequireSeller from "./components/RequireSeller.jsx";
 import StorePage from "./pages/StorePage.jsx";
 import ProductDetailPage from "./pages/ProductDetailPage.jsx";
+import CartPage from "./pages/CartPage.jsx";
+
 function App(){
   return(
     // BrowserRouter URL ke hisaab se React Page dikhana hai 
@@ -30,6 +32,7 @@ function App(){
 />
 <Route path="/" element={<StorePage />} />
 <Route path="/products/:productId" element={<ProductDetailPage />} />
+   <Route path="/cart" element={<CartPage />} />
    <Route path="*" element={<Navigate to="/login" replace />}></Route>
     </Routes>
     </BrowserRouter>
